@@ -2974,7 +2974,7 @@ function ccGeh(dt){const F=Cc.f,kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.a
  $('wn').hidden=rim(Wk.x,Wk.z)>110;G.x=C.x=Wk.x;G.z=C.z=Wk.z;const X=Wk.x,Z=Wk.z,b0=ccBoden(X,Z);Cc.y=Cc.y===null?b0:Cc.y+(b0-Cc.y)*(1-Math.exp(-dt*13));const Y=Cc.y;Wk.y=Y+1.7;
  const sx=Math.sin(Cc.th),sz=Math.cos(Cc.th),st=clamp((ccBoden(X+sx*.45,Z+sz*.45)-ccBoden(X-sx*.45,Z-sz*.45))/.9,-.8,.8)*Math.min(1,v/1.2);
  let bl=ccW(Wk.yaw+Math.PI-Cc.th);bl=Math.abs(bl)>1.9?0:bl*(v>2?.35:1);F.g.position.set(X,Y,Z);F.g.rotation.y=Cc.th;ccHaltung(F,dt,{v,boden:ccBoden,X,Y,Z,th:Cc.th,ac:Cc.ac,om:Cc.om,st,blick:bl,hoch:-Wk.pit*.45});
- {const e=.55,nx=(ccBoden(X-e,Z)-ccBoden(X+e,Z))/(2*e),nz=(ccBoden(X,Z-e)-ccBoden(X,Z+e))/(2*e);F.m.u.uSn.value.set(clamp(nx,-1,1),1,clamp(nz,-1,1)).normalize();F.m.u.uSp.value.set(X,Y,Z)}
+ {const e=.55,nx=(ccBoden(X-e,Z)-ccBoden(X+e,Z))/(2*e),nz=(ccBoden(X,Z-e)-ccBoden(X,Z+e))/(2*e);F.m.u.uSn.value.set(clamp(nx,-1,1),1,clamp(nz,-1,1)).normalize();F.m.u.uSp.value.set(X,b0,Z)}
  /* Kamera: hinter der Figur, weicht dem Hang nach oben und Häusern nach vorn aus */
  const pit=clamp(Wk.pit,-1.25,.55);Wk.pit=pit;const pv=Y+F.hoehe*.86,d0=clamp(2.05/Math.tan(cam.fov*.00873),3,6.4)+Math.min(v,8)*.10,ort=(p,d)=>[X+s*Math.cos(p)*d,pv-Math.sin(p)*d,Z+c*Math.cos(p)*d];let p=pit;for(let i=0;i<16;i++){let ok=1;for(const t of[.3,.45,.6,.8,1]){const o=ort(p,d0*t);if(o[1]<ccBoden(o[0],o[2])+.45){ok=0;break}}if(ok)break;p-=.07}Cc.kx+=(p-pit-Cc.kx)*(1-Math.exp(-dt*7));p=pit+Cc.kx;
  let d=d0;for(let t=.5;t<d0+.3;t+=.28){const o=ort(p,t);if(ccHaus(o[0],o[2])){d=Math.max(.35,t-.45);break}}Cc.cd=d<Cc.cd?Cc.cd+(d-Cc.cd)*(1-Math.exp(-dt*18)):Cc.cd+(d-Cc.cd)*(1-Math.exp(-dt*3.2));const o=ort(p,Cc.cd);o[1]=Math.max(o[1],ccBoden(o[0],o[2])+.3);
