@@ -3766,10 +3766,14 @@ const orTreffer=(X,Y)=>{if(Wk.on)return null;let b=null,m=1e9;for(const[x,y,w,o]
 const orHin=(x,z,yaw)=>{orZu();if(Tk.in)aussteigen();walk(x,z);if(yaw!==undefined)Wk.yaw=yaw;Cc.an=0};
 /* Beim Friedlwirt immer auf den Parkplatz, bei der Hütte davor: Blick zum Ziel, von dort geht man selbst hin */
 const orBlick=(x,z,X,Z)=>Math.atan2(x-X,z-Z),orHut=(x,z)=>{const p=L.hut.pose;return p?.R?[p.cx+x*p.R[0]+z*p.f[0],p.cz+x*p.R[1]+z*p.f[1]]:[L.hut.cx+x,L.hut.cz+z]};
-function orPark(u=-2,s=17,t=''){const a=L.hof.at(-6.2,8.5),b=L.hof.at(u,s);orHin(a.x,a.z,orBlick(a.x,a.z,b.x,b.z));if(t)setTimeout(()=>{if(Wk.on&&!Tk.in&&!Jg.karte)hinweis(t)},1500)}
+function orPark(u=-2,s=17,t=''){const a=L.hof.at(-6.2,8.5),b=L.hof.at(u,s);orHin(a.x,a.z,orBlick(a.x,a.z,b.x,b.z));if(t)orSag(t)}
+const orSag=t=>setTimeout(()=>{if(Wk.on&&!Tk.in&&!Jg.karte)hinweis(t)},1500);
 function orVorHut(){const[x,z]=orHut(1.5,14),[X,Z]=orHut(0,0);orHin(x,z,orBlick(x,z,X,Z))}
+/* Standplatz und Startkreis in Hüttenmaßen: ein paar Schritte davor, damit man selbst hingeht */
+const orHutZiel={dach:()=>[[-.6,13.5],[JGG[0],JGG[2]],'Die Dachratten-Challenge ist auf der Terrasse'],holz:()=>[[3.4,-14.5],HAO,'Die Holzhack-Challenge ist hinter der Hütte'],kack:()=>{const T=L.tuer;return T&&[[T.c+1.2,T.zt+8.5],[T.c,T.zt+1.12],'Die Kack-Challenge ist im Plumpsklo']}};
 function orChal(k){if(k==='bier'&&L.hof)return orPark(BU,BS,'Die Bier-Challenge ist auf der Terrasse');if(k==='tor'&&L.hof)return orPark(TWU,TWS-TWZ,'Die Fußball-Challenge ist auf der Wiese');
- const p=orKreis[k]?.();orZu();if(Tk.in)aussteigen();for(const o of[Jg,Ha,Kk,Fi])o.frei=1;if(p)walk(p.x,p.z);else orVorHut()}
+ if(k==='angel'){const p=orKreis.angel();if(!p)return orZu();const x=p.x-Fi.dx*7,z=p.z-Fi.dz*7;orHin(x,z,orBlick(x,z,p.x,p.z));return orSag('Die Angel-Challenge ist am Ufer')}
+ const q=orHutZiel[k]?.();if(!q)return orVorHut();const[x,z]=orHut(...q[0]),[X,Z]=orHut(...q[1]);orHin(x,z,orBlick(x,z,X,Z));orSag(q[2])}
 function orKarte(o){Or.auf=1;$('card').hidden=true;menu(0);const e=$('orkt'),z=o.z_||[];let t='',b=[];
  if(o.k==='gwand'){t='Kostüme und neues Gwand für deine Figur. Bezahlt wird mit Hüttentalern.';b=[['Hingehen',()=>{const[x,q]=gwWelt(0,8.6);orHin(x,q,GWO.d)},1]]}
  else if(o.k==='auto'){t=auHat()?'Neuer Lack und neue Felgen für dein Rallye-Auto. Bezahlt wird mit Hüttentalern.':`Hier kaufst du dir das Rallye-Auto. Es kostet ${htZahl(AUP)} Hüttentaler, erst dann darfst du auf die Rallye-Strecken.`;b=[['Hingehen',()=>{const[x,q]=abWelt(0,10);orHin(x,q,ABO.d)},1]]}
